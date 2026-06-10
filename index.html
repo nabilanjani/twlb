@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Things We Left Behind</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(
+        180deg,
+        #fff9f4 0%,
+        #fff0f6 40%,
+        #eef9ff 100%
+    );
+    overflow-x:hidden;
+    color:#444;
+}
+
+/* Floating Clouds */
+
+.cloud{
+    position:absolute;
+    opacity:.6;
+    animation:floatCloud linear infinite;
+}
+
+.cloud::before{
+    content:"☁️";
+    font-size:50px;
+}
+
+.cloud1{
+    top:80px;
+    left:-100px;
+    animation-duration:30s;
+}
+
+.cloud2{
+    top:180px;
+    left:-150px;
+    animation-duration:40s;
+}
+
+.cloud3{
+    top:300px;
+    left:-200px;
+    animation-duration:50s;
+}
+
+@keyframes floatCloud{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(140vw);
+    }
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    position:relative;
+}
+
+.badge{
+    background:white;
+    padding:10px 20px;
+    border-radius:999px;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(3rem,8vw,6rem);
+    line-height:1;
+    max-width:900px;
+}
+
+.hero span{
+    color:#ff80ab;
+}
+
+.hero p{
+    margin-top:20px;
+    max-width:650px;
+    line-height:1.8;
+    color:#666;
+}
+
+.scroll{
+    margin-top:50px;
+    font-size:1rem;
+    color:#999;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    50%{
+        transform:translateY(10px);
+    }
+}
+
+/* FORM */
+
+.form-section{
+    padding:100px 20px;
+    display:flex;
+    justify-content:center;
+}
+
+.postcard{
+    width:700px;
+    max-width:100%;
+    background:white;
+    border-radius:30px;
+    padding:35px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+.postcard h2{
+    margin-bottom:10px;
+}
+
+.postcard p{
+    color:#777;
+    margin-bottom:20px;
+}
+
+textarea{
+    width:100%;
+    height:180px;
+    border:none;
+    background:#fff9f0;
+    border-radius:20px;
+    padding:20px;
+    resize:none;
+    font-size:1rem;
+    outline:none;
+}
+
+button{
+    margin-top:20px;
+    border:none;
+    cursor:pointer;
+    padding:15px 30px;
+    border-radius:999px;
+    background:#ffd4e5;
+    font-size:1rem;
+    font-weight:600;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+button:active{
+    transform:scale(.95);
+}
+
+/* MEMORY SKY */
+
+.memory-sky{
+    padding:100px 20px;
+}
+
+.memory-sky h2{
+    text-align:center;
+    font-size:3rem;
+}
+
+.memory-sky p{
+    text-align:center;
+    color:#777;
+    margin-top:10px;
+    margin-bottom:50px;
+}
+
+.notes-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.note{
+    min-height:180px;
+    padding:25px;
+    border-radius:25px;
+    transform:rotate(var(--rotate));
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    animation:appear .5s ease;
+    position:relative;
+}
+
+.note::before{
+    content:"📌";
+    position:absolute;
+    top:-12px;
+    left:20px;
+    font-size:22px;
+}
+
+.note p{
+    text-align:left;
+    margin-top:10px;
+    color:#444;
+    line-height:1.8;
+}
+
+.note small{
+    display:block;
+    margin-top:15px;
+    color:#888;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(40px) scale(.7);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* PAPER PLANE */
+
+.plane{
+    position:fixed;
+    font-size:40px;
+    z-index:999;
+    pointer-events:none;
+    animation:fly 2s ease forwards;
+}
+
+@keyframes fly{
+    0%{
+        bottom:150px;
+        left:50%;
+        opacity:1;
+        transform:translateX(-50%) rotate(0deg);
+    }
+
+    100%{
+        bottom:100vh;
+        left:85%;
+        opacity:0;
+        transform:translateX(-50%) rotate(25deg);
+    }
+}
+
+footer{
+    text-align:center;
+    padding:50px;
+    color:#999;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+<div class="cloud cloud3"></div>
+
+<section class="hero">
+
+    <div class="badge">
+        🌸 A digital place to let go
+    </div>
+
+    <h1>
+        Things We <span>Left Behind</span>
+    </h1>
+
+    <p>
+        Some memories are worth keeping.
+        Some fears, regrets, and worries deserve to be released.
+        Leave a note, let it fly, and move forward.
+    </p>
+
+    <div class="scroll">
+        ↓ leave your note ↓
+    </div>
+
+</section>
+
+<section class="form-section">
+
+    <div class="postcard">
+
+        <h2>Dear Old Me,</h2>
+
+        <p>
+            What are you leaving behind today?
+        </p>
+
+        <textarea
+            id="noteInput"
+            placeholder="I leave behind my fear of failure..."
+        ></textarea>
+
+        <button id="releaseBtn">
+            Release Into The Sky 🕊️
+        </button>
+
+    </div>
+
+</section>
+
+<section class="memory-sky">
+
+    <h2>☁️ Memory Sky</h2>
+
+    <p>
+        Messages from people choosing growth over fear.
+    </p>
+
+    <div class="notes-grid" id="notesGrid">
+
+        <div class="note"
+        style="
+        --rotate:-2deg;
+        background:#fff3c4;
+        ">
+            <p>
+                I stopped comparing my journey to everyone else's.
+            </p>
+            <small>Anonymous</small>
+        </div>
+
+        <div class="note"
+        style="
+        --rotate:2deg;
+        background:#dff7ff;
+        ">
+            <p>
+                Goodbye self-doubt. Thank you for the lessons.
+            </p>
+            <small>Anonymous</small>
+        </div>
+
+        <div class="note"
+        style="
+        --rotate:-1deg;
+        background:#ffe1ea;
+        ">
+            <p>
+                I no longer need to be perfect.
+            </p>
+            <small>Anonymous</small>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    Made with hope, growth, and second chances 🌱
+</footer>
+
+<script>
+
+const btn = document.getElementById("releaseBtn");
+const input = document.getElementById("noteInput");
+const grid = document.getElementById("notesGrid");
+
+const colors = [
+    "#fff3c4",
+    "#dff7ff",
+    "#ffe1ea",
+    "#e7ffd8",
+    "#f1e4ff"
+];
+
+btn.addEventListener("click", () => {
+
+    const text = input.value.trim();
+
+    if(!text){
+        alert("Write something before releasing it ✨");
+        return;
+    }
+
+    const plane = document.createElement("div");
+    plane.classList.add("plane");
+    plane.innerHTML = "🛩️";
+
+    document.body.appendChild(plane);
+
+    setTimeout(() => {
+        plane.remove();
+    },2000);
+
+    setTimeout(() => {
+
+        const note = document.createElement("div");
+
+        const randomColor =
+        colors[Math.floor(Math.random()*colors.length)];
+
+        const rotate =
+        (Math.random()*6-3).toFixed(1) + "deg";
+
+        note.classList.add("note");
+
+        note.style.setProperty(
+            "--rotate",
+            rotate
+        );
+
+        note.style.background =
+        randomColor;
+
+        note.innerHTML = `
+            <p>${text}</p>
+            <small>Anonymous</small>
+        `;
+
+        grid.prepend(note);
+
+        note.scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+        });
+
+    },1500);
+
+    input.value = "";
+
+});
+
+</script>
+
+</body>
+</html>

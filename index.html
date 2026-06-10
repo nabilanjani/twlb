@@ -211,6 +211,17 @@ button:active{
     box-shadow:0 10px 25px rgba(0,0,0,.08);
     animation:appear .5s ease;
     position:relative;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    transition:.25s;
+}
+
+.note:hover{
+    transform:
+        rotate(var(--rotate))
+        translateY(-6px);
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.12);
 }
 
 .note::before{
@@ -382,7 +393,16 @@ footer{
     Made with hope, growth, and second chances 🌱
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>    
 <script>
+
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+const supabaseClient = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
 const btn = document.getElementById("releaseBtn");
 const input = document.getElementById("noteInput");
@@ -396,7 +416,69 @@ const colors = [
     "#f1e4ff"
 ];
 
-btn.addEventListener("click", () => {
+// Escape HTML supaya aman dari script injection
+function escapeHtml(text){
+    const div = document.createElement("div");
+    div.innerText = text;
+    return div.innerHTML;
+}
+
+// Membuat card note
+function createNote(text){
+
+    const note = document.createElement("div");
+
+    const randomColor =
+        colors[Math.floor(Math.random() * colors.length)];
+
+    const rotate =
+        (Math.random() * 6 - 3).toFixed(1) + "deg";
+
+    note.classList.add("note");
+
+    note.style.setProperty(
+        "--rotate",
+        rotate
+    );
+
+    note.style.background =
+        randomColor;
+
+    note.innerHTML = `
+        <p>${escapeHtml(text)}</p>
+        <small>Anonymous</small>
+    `;
+
+    grid.prepend(note);
+
+}
+
+// Ambil semua notes dari database
+async function loadNotes(){
+
+    grid.innerHTML = "";
+
+    const { data, error } =
+    await supabaseClient
+        .from("notes")
+        .select("*")
+        .order("created_at", {
+            ascending:false
+        });
+
+    if(error){
+        console.log(error);
+        return;
+    }
+
+    data.forEach(item=>{
+        createNote(item.message);
+    });
+
+}
+
+// Submit note
+btn.addEventListener("click", async () => {
 
     const text = input.value.trim();
 
@@ -405,52 +487,60 @@ btn.addEventListener("click", () => {
         return;
     }
 
+    btn.disabled = true;
+    btn.innerText = "Releasing...";
+
+    // Animasi pesawat
     const plane = document.createElement("div");
     plane.classList.add("plane");
     plane.innerHTML = "🛩️";
-
     document.body.appendChild(plane);
 
-    setTimeout(() => {
+    setTimeout(()=>{
         plane.remove();
     },2000);
 
-    setTimeout(() => {
+    // Simpan ke Supabase
+    const { error } =
+    await supabaseClient
+        .from("notes")
+        .insert([
+            {
+                message:text
+            }
+        ]);
 
-        const note = document.createElement("div");
-
-        const randomColor =
-        colors[Math.floor(Math.random()*colors.length)];
-
-        const rotate =
-        (Math.random()*6-3).toFixed(1) + "deg";
-
-        note.classList.add("note");
-
-        note.style.setProperty(
-            "--rotate",
-            rotate
-        );
-
-        note.style.background =
-        randomColor;
-
-        note.innerHTML = `
-            <p>${text}</p>
-            <small>Anonymous</small>
-        `;
-
-        grid.prepend(note);
-
-        note.scrollIntoView({
-            behavior:"smooth",
-            block:"center"
-        });
-
-    },1500);
+    if(error){
+        console.log(error);
+        alert("Oops! Something went wrong.");
+        btn.disabled = false;
+        btn.innerText = "Release Into The Sky 🕊️";
+        return;
+    }
 
     input.value = "";
 
+    // Tunggu animasi pesawat selesai
+    setTimeout(async()=>{
+
+        await loadNotes();
+
+        document
+            .querySelector(".memory-sky")
+            .scrollIntoView({
+                behavior:"smooth"
+            });
+
+        btn.disabled = false;
+        btn.innerText = "Release Into The Sky 🕊️";
+
+    },1500);
+
+});
+
+// Load data pertama kali
+window.addEventListener("DOMContentLoaded",()=>{
+    loadNotes();
 });
 
 </script>
